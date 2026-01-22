@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+  perspective: 1000px;
+}
+
+/* DNA container */
+.dna-helix {
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform: translateY(-50%) rotateX(20deg);
+  height: 500px;
+  width: 120px;
+  animation: spin 20s linear infinite;
+}
+
+/* segments */
+.dna-helix span {
+  position: absolute;
+  left: 50%;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #2563eb, #60a5fa);
+  top: calc(var(--i) * 22px);
+  transform-style: preserve-3d;
+  transform:
+    translateX(-50%)
+    rotateY(calc(var(--i) * 18deg))
+    translateZ(40px);
+  border-radius: 4px;
+  opacity: 0.85;
+}
+
+/* حركة ثلاثية الأبعاد */
+@keyframes spin {
+  from {
+    transform: translateY(-50%) rotateX(20deg) rotateY(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotateX(20deg) rotateY(360deg);
+  }
+}
+
+    .dna {
+  position: absolute;
+  left: 6%;
+  top: 0;
+  height: 100%;
+  width: 120px;
+  transform-style: preserve-3d;
+}
+
+.pair {
+  position: absolute;
+  top: calc(var(--i) * 9%);
+  left: 50%;
+  width: 80px;
+  height: 2px;
+  background: rgba(59,130,246,0.4);
+  transform-origin: center;
+  animation: twist 6s infinite ease-in-out;
+}
+
+.pair::before,
+.pair::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  top: -6px;
+}
+
+.pair::before {
+  left: 0;
+  background: #2563eb;
+}
+
+.pair::after {
+  right: 0;
+  background: #60a5fa;
+}
+
+@keyframes twist {
+  0% {
+    transform: translateX(-50%) rotateY(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateX(-50%) rotateY(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) rotateY(360deg);
+    opacity: 0.3;
+  }
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    height: 100vh;
+    direction: rtl;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #dbeafe, #bfdbfe, #93c5fd);
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* ===== DNA Background ===== */
+.dna {
+    position: absolute;
+    width: 120px;
+    height: 120%;
+    left: 10%;
+    top: -10%;
+    transform-style: preserve-3d;
+    animation: rotateDNA 20s linear infinite;
+}
+
+.dna.right {
+    left: auto;
+    right: 10%;
+    animation-duration: 25s;
+}
+
+.strand {
+    position: absolute;
+    width: 10px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.node {
+    width: 14px;
+    height: 14px;
+    background: #2563eb;
+    border-radius: 50%;
+    position: absolute;
+    left: -2px;
+    opacity: 0.6;
+}
+
+.node:nth-child(even) {
+    background: #60a5fa;
+}
+
+@keyframes rotateDNA {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* ===== Layout ===== */
+.container {
+    display: flex;
+    gap: 30px;
+    z-index: 10;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    width: 330px;
+    box-shadow: 0 30px 60px rgba(37,99,235,0.25);
+    backdrop-filter: blur(6px);
+}
+
+h2 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #c7d2fe;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.counter {
+    color: #2563eb;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+li {
+    background: #eff6ff;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dna-helix">
+  <span style="--i:1"></span>
+  <span style="--i:2"></span>
+  <span style="--i:3"></span>
+  <span style="--i:4"></span>
+  <span style="--i:5"></span>
+  <span style="--i:6"></span>
+  <span style="--i:7"></span>
+  <span style="--i:8"></span>
+  <span style="--i:9"></span>
+  <span style="--i:10"></span>
+  <span style="--i:11"></span>
+  <span style="--i:12"></span>
+  <span style="--i:13"></span>
+  <span style="--i:14"></span>
+  <span style="--i:15"></span>
+  <span style="--i:16"></span>
+  <span style="--i:17"></span>
+  <span style="--i:18"></span>
+  <span style="--i:19"></span>
+  <span style="--i:20"></span>
+</div>
+
+
+    <!-- Login -->
+    <div class="card">
+        <h2>تسجيل الدخول</h2>
+        <form onsubmit="login(event)">
+            <label>اسم الطالبة</label>
+            <input type="text" id="name" required>
+
+            <label>الفصل</label>
+            <select id="class" required>
+                <option value="">اختاري الفصل</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+            </select>
+
+            <button>دخول</button>
+        </form>
+    </div>
+
+    <!-- Stats -->
+    <div class="card">
+        <h2>إحصائيات الدخول</h2>
+        <div class="counter" id="count">عدد الطالبات: 0</div>
+        <ul id="list"></ul>
+    </div>
+
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function updateUI() {
+    document.getElementById("count").innerText =
+        "عدد الطالبات: " + students.length;
+
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+    students.forEach(s => {
+        list.innerHTML += `<li>🧬 ${s.name} — الفصل ${s.class}</li>`;
+    });
+}
+
+function login(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const studentClass = document.getElementById("class").value;
+
+  sessionStorage.setItem("studentName", name);
+  sessionStorage.setItem("studentClass", studentClass);
+
+  window.location.href = "index.html";
+}
+
+
+</script>
+
+</body>
+</html>

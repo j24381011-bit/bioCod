@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>BioCode AI | Intelligent Biology Chat System</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Tahoma", system-ui, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #020815;
+  color: #222;
+}
+
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+.chat-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  height: 90vh;
+  margin: 20px auto;
+  border-radius: 22px;
+  background: rgba(248, 249, 250, 0.96);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #022c43, #005f73);
+  color: #fff;
+}
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+}
+
+.chat-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 18px 24px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #e9f7f2, #f8f9fa);
+}
+
+.message {
+  max-width: 80%;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.message.user {
+  margin-left: auto;
+  background: #0d6efd;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.message.bot {
+  margin-right: auto;
+  background: #ffffff;
+  border-bottom-left-radius: 4px;
+  border: 1px solid #dee2e6;
+}
+
+.chat-footer {
+  padding: 10px 16px;
+  border-top: 1px solid #dee2e6;
+  background: #fff;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.input-box {
+  flex: 1;
+}
+
+.input-box input {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid #ced4da;
+  padding: 10px 16px;
+  font-size: 14px;
+  outline: none;
+}
+
+#sendBtn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #0d6efd;
+  color: white;
+  cursor: pointer;
+}
+body {
+    background-image: url("biocode-bg.jpg");
+    background-size: cover;
+    background-position: 60% center; /* 🔵 يوجّه الصورة أكثر يمين */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="chat-wrapper">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <img src="mylogo.jpg" class="chat-logo" />
+      <div class="chat-title">BioCode AI | Intelligent Biology Chat System</div>
+    </div>
+  </div>
+
+  <div class="chat-body" id="chatBody"></div>
+
+  <div class="chat-footer">
+    <div class="input-box">
+      <input id="userInput" placeholder="اكتبي سؤالك في الأحياء..." />
+    </div>
+    <button id="sendBtn">إرسال</button>
+  </div>
+</div>
+<script>
+// خلفية تفاعلية — شبكة نقاط وخطوط
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+let width, height;
+let particles = [];
+const COUNT = 60;
+const MAX_DIST = 150;
+
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+function createParticles() {
+  particles = [];
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6
+    });
+  }
+}
+createParticles();
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+
+  ctx.fillStyle = "#011627";
+  ctx.fillRect(0, 0, width, height);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > width) p.vx *= -1;
+    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#00e5ff";
+    ctx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      const p2 = particles[j];
+      const dx = p.x - p2.x;
+      const dy = p.y - p2.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < MAX_DIST) {
+        ctx.strokeStyle = rgba(0,255,200,${1 - dist / MAX_DIST});
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+// كود الشات
+const chatBody = document.getElementById("chatBody");
+const userInput = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+
+function addMessage(text, sender = "bot") {
+  const msg = document.createElement("div");
+  msg.classList.add("message", sender);
+  msg.innerText = text;
+  chatBody.appendChild(msg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+async function sendMessage() {
+  const text = userInput.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  userInput.value = "";
+
+  try {
+    const res = await fetch("http://localhost:3000/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: text }] })
+    });
+
+    const data = await res.json();
+    addMessage(data.reply.content, "bot");
+
+  } catch (err) {
+    addMessage("حدث خطأ في الاتصال بالخادم.", "bot");
+  }
+}
+
+sendBtn.addEventListener("click", sendMessage);
+userInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") sendMessage();
+});
+
+addMessage("مرحباً بك 👋 اسألي أي سؤال في الأحياء!", "bot");
+
+const name = sessionStorage.getItem("studentName");
+const studentClass = sessionStorage.getItem("studentClass");
+
+if (!name || !studentClass) {
+  // ما سجل دخول
+  window.location.replace("login.html");
+} else {
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    `<h2>مرحبًا ${name} 🌿 | الفصل ${studentClass}</h2>`
+  );
+}
+
+<button onclick="logout()">تسجيل خروج</button>
+
+</script>
+
+</body>
+</html>
